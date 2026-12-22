@@ -2,11 +2,13 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { ShopContext } from './context'
 import { formatPrice } from '../data/products'
 import './Drawer.css'
+import Checkout from './Checkout'
 
 export default function ShopProvider({ children }) {
   const [product, setProduct] = useState(null) // product shown in the panel
   const [view, setView] = useState(null) // 'product' | 'cart' | null
   const [cart, setCart] = useState([])
+  const [checkout, setCheckout] = useState(false)
 
   const openProduct = useCallback((p) => {
     setProduct(p)
@@ -25,6 +27,17 @@ export default function ShopProvider({ children }) {
   }, [])
 
   const removeFromCart = useCallback((key) => setCart((items) => items.filter((i) => i.key !== key)), [])
+  const changeQty = useCallback(
+    (key, d) => setCart((items) => items.map((i) => (i.key === key ? { ...i, qty: Math.max(1, i.qty + d) } : i))),
+    [],
+  )
+  const clearCart = useCallback(() => setCart([]), [])
+  const openCheckout = useCallback(() => {
+    setView(null)
+    setCheckout(true)
+    window.scrollTo(0, 0)
+  }, [])
+  const closeCheckout = useCallback(() => setCheckout(false), [])
 
   // Esc closes the panel; lock page scroll while it is open
   useEffect(() => {
@@ -47,16 +60,20 @@ export default function ShopProvider({ children }) {
 
       <div className={`drawer ${view ? 'is-open' : ''}`} aria-hidden={!view}>
         <div className="drawer__overlay" onClick={close} />
-        <aside className="drawer__panel" role="dialog" aria-modal="true" aria-label={view === 'cart' ? 'Cart' : 'Product details'}>
+        <aside className={`drawer__panel ${view === 'cart' ? 'drawer__panel--cart' : ''}`} role="dialog" aria-modal="true" aria-label={view === 'cart' ? 'Cart' : 'Product details'}>
           <button className="drawer__close" onClick={close} aria-label="Close">
             ×
           </button>
           {view === 'product' && product && (
             <ProductDetail key={product.id} p={product} onAdd={addToCart} onViewCart={openCart} />
           )}
-          {view === 'cart' && <CartView cart={cart} onRemove={removeFromCart} />}
+          {view === 'cart' && (
+            <CartView cart={cart} onRemove={removeFromCart} onQty={changeQty} onCheckout={openCheckout} />
+          )}
         </aside>
       </div>
+
+      {checkout && <Checkout cart={cart} onBack={closeCheckout} onDone={clearCart} />}
     </ShopContext.Provider>
   )
 }
@@ -130,13 +147,13 @@ function ProductDetail({ p, onAdd, onViewCart }) {
   )
 }
 
-function CartView({ cart, onRemove }) {
+function CartView({ cart, onRemove, onQty, onCheckout }) {
   const total = cart.reduce((n, i) => n + i.qty * i.product.price, 0)
   return (
     <div className="cart">
-      <h2 className="pd__name">Your cart</h2>
+      <h2 className="cart__title">Your bag</h2>
       {cart.length === 0 ? (
-        <p className="cart__empty">Your cart is empty. Tap any product to add it.</p>
+        <p className="cart__empty">Your bag is empty. Tap any product to add it.</p>
       ) : (
         <>
           <ul className="cart__list">
@@ -146,9 +163,13 @@ function CartView({ cart, onRemove }) {
                 <div>
                   <strong>{i.product.name}</strong>
                   <span className="cart__shade">
-                    <i style={{ background: i.shade }} /> Qty {i.qty}
+                    <i style={{ background: i.shade }} /> {formatPrice(i.product.price)}
                   </span>
-                  <span>{formatPrice(i.product.price * i.qty)}</span>
+                  <div className="cart__qty">
+                    <button onClick={() => onQty(i.key, -1)} aria-label="Less">−</button>
+                    <span>{i.qty}</span>
+                    <button onClick={() => onQty(i.key, 1)} aria-label="More">+</button>
+                  </div>
                 </div>
                 <button onClick={() => onRemove(i.key)} aria-label={`Remove ${i.product.name}`}>
                   ×
@@ -160,7 +181,9 @@ function CartView({ cart, onRemove }) {
             <span>Subtotal</span>
             <strong>{formatPrice(total)}</strong>
           </div>
-          <button className="pd__add">Checkout</button>
+          <button className="pd__add cart__go" onClick={onCheckout}>
+            Checkout
+          </button>
         </>
       )}
     </div>

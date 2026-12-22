@@ -289,7 +289,7 @@
   border-radius: 50%;
 }
 
-.cart__list li button {
+.cart__list li > button {
   border: 0;
   background: none;
   color: var(--muted);
@@ -314,4 +314,77 @@
   .drawer__panel {
     padding: 20px;
   }
+}
+
+/* ---------- compact bag panel ---------- */
+.drawer__panel--cart {
+  width: min(360px, 100vw);
+  padding: 24px 22px;
+}
+
+.cart__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--brown);
+}
+
+.drawer__panel--cart .drawer__close {
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+}
+
+.drawer__panel--cart .cart__list img {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+}
+
+.drawer__panel--cart .cart__list li div {
+  font-size: 14px;
+}
+
+.cart__list strong {
+  font-weight: 600;
+}
+
+.cart__qty {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  margin-top: 4px;
+  padding: 3px;
+  border: 1px solid #ecd9cf;
+  border-radius: 999px;
+}
+
+.cart__qty button {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--peach);
+  color: var(--brown);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cart__qty span {
+  min-width: 14px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--brown);
+}
+
+.cart__go {
+  margin-top: 18px;
+  padding: 14px;
+  font-size: 15px;
 }
