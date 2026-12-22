@@ -74,7 +74,7 @@ export default function Hero() {
             <video
               ref={videoRef}
               className="hero__video"
-              src="/images/hero-video.mp4"
+              src="/images/hero-video.mp4?v=2"
               autoPlay
               muted
               loop
@@ -106,8 +106,8 @@ export default function Hero() {
         {/* right: model rises in front of a white sticker silhouette */}
         <div className="hero__right">
           <div className="hero__stage">
-            <img className="hero__sil" src="/images/hero-model.png" alt="" aria-hidden="true" />
-            <img className="hero__model" src="/images/hero-model.png" alt="Model holding Luméa lip gloss" />
+            <img className="hero__sil" src="/images/hero-model.webp" alt="" aria-hidden="true" />
+            <img className="hero__model" src="/images/hero-model.webp" alt="Model holding Luméa lip gloss" />
             <span className="hero__sparkle" aria-hidden="true" />
           </div>
 

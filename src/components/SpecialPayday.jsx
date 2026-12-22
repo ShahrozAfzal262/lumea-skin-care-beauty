@@ -29,7 +29,7 @@ export default function SpecialPayday() {
           </div>
 
           <p className="payday__text" data-reveal="up" style={{ '--d': '0.5s' }}>
-            Save on our best-loved blush this week only.<br />Limited stock, so grab yours before it is gone.
+            Save on our best-loved foundation this week only.<br />Limited stock, so grab yours before it is gone.
           </p>
         </div>
       </div>

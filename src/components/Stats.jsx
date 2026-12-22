@@ -1,12 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import './Stats.css'
 
-const heading = 'We help your skin feel healthy, calm and confident, with care made just for you.'
-
 const stats = [
-  { value: 12, suffix: '+', text: 'Years of caring for skin with certified dermatologists and therapists' },
-  { value: 8000, suffix: '+', text: 'Happy clients who trust us with their daily glow and confidence' },
-  { value: 40, suffix: '+', text: 'Clinical treatments and products made for every skin type' },
+  { value: 12, suffix: '+', text: 'Years of expert skin care by certified dermatologists' },
+  { value: 8000, suffix: '+', text: 'Happy clients trust us for their daily glow and confidence' },
+  { value: 40, suffix: '+', text: 'Treatments and products made with care for every skin type' },
 ]
 
 function CountUp({ to, suffix, delay = 0 }) {
@@ -53,31 +51,29 @@ function CountUp({ to, suffix, delay = 0 }) {
 export default function Stats() {
   return (
     <section className="stats" id="about">
-      <div className="stats__shape" data-reveal="shape" aria-hidden="true">
-        <svg viewBox="0 0 400 400">
-          <path d="M60 40 h220 a90 90 0 0 1 0 180 h-140 a50 50 0 0 0 0 100 h220" />
-        </svg>
+      <div className="stats__inner">
+        <div className="stats__hello">
+          <h2 data-reveal="up">Let's Glow Together</h2>
+          <p data-reveal="up" style={{ '--d': '0.15s' }}>
+            Have a question or want a skin consultation? Send us a message.
+            <br />
+            We would love to help you find your perfect routine! ✨
+          </p>
+          <span className="stats__dash" data-reveal="up" style={{ '--d': '0.3s' }} aria-hidden="true" />
+        </div>
       </div>
 
-      <div className="stats__inner">
-        <h2 className="stats__title" data-reveal="words">
-          {heading.split(' ').map((word, i) => (
-            <span key={i} className="word" style={{ '--i': i }}>
-              {word}{' '}
-            </span>
-          ))}
-        </h2>
-
-        <div className="stats__copy">
-          <p data-reveal="up" style={{ '--d': '0.5s' }}>
-            Every visit starts with a proper skin consultation. Our experts study your skin type, lifestyle and
-            goals, then build a simple routine and treatment plan that fits your life, not the other way round.
-          </p>
-          <p data-reveal="up" style={{ '--d': '0.65s' }}>
-            From gentle facials to advanced clinical treatments, we use dermatologist-approved products with
-            clean, nourishing ingredients, so you see real results without harsh side effects.
-          </p>
+      {/* about block: heading on the left, numbers below, pink shape top-right */}
+      <div className="stats__about">
+        <div className="stats__shape" data-reveal="shape" aria-hidden="true">
+          <svg viewBox="0 0 400 400">
+            <path d="M60 40 h220 a90 90 0 0 1 0 180 h-140 a50 50 0 0 0 0 100 h220" />
+          </svg>
         </div>
+
+        <h2 className="stats__lead" data-reveal="up">
+          We bring out your natural glow with gentle, expert care made for your skin.
+        </h2>
 
         <div className="stats__grid">
           {stats.map((s, i) => (

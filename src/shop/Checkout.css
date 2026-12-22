@@ -215,7 +215,9 @@
   width: 54px;
   height: 54px;
   border-radius: 14px;
-  object-fit: cover;
+  padding: 5px;
+  background: #fff;
+  object-fit: contain;
 }
 
 .co__thumb b {

@@ -25,3 +25,6 @@ dist-ssr
 
 # original photos (not used by the site)
 reference/
+
+# reference recording (not part of the site)
+public/images/skin beauty.mp4
