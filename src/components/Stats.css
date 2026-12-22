@@ -1,0 +1,234 @@
+.stats {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(48px, 5vw, 72px) clamp(20px, 6vw, 96px);
+}
+
+/* ---------- decorative shape: slides in from the right, then drifts ---------- */
+.stats__shape {
+  position: absolute;
+  top: -40px;
+  right: -60px;
+  width: clamp(260px, 32vw, 480px);
+  pointer-events: none;
+}
+
+.stats__shape[data-reveal='shape'] {
+  transform: translateX(160px);
+  filter: blur(14px);
+  transition-duration: 1.4s;
+}
+
+.stats__shape.is-visible {
+  transform: none;
+  filter: none;
+}
+
+.stats__shape svg {
+  animation: drift 10s ease-in-out infinite;
+}
+
+.stats__shape path {
+  fill: none;
+  stroke: #fde4ec;
+  stroke-width: 70;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-12deg);
+  }
+  50% {
+    transform: translateY(18px) rotate(-8deg);
+  }
+}
+
+.stats__inner {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ---------- heading: words rise and darken one by one ---------- */
+.stats__title {
+  max-width: 760px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(26px, 3.4vw, 44px);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: #111;
+}
+
+.stats__title[data-reveal='words'] {
+  opacity: 1;
+}
+
+.stats__title .word {
+  display: inline-block;
+  white-space: pre;
+  color: #d9d4d2;
+  transform: translateY(24px);
+  opacity: 0;
+  transition:
+    opacity 0.6s ease,
+    transform 0.8s var(--ease),
+    color 0.8s ease;
+  transition-delay: calc(var(--i) * 45ms);
+}
+
+.stats__title.is-visible .word {
+  color: #111;
+  transform: none;
+  opacity: 1;
+  transition-delay: calc(var(--i) * 45ms), calc(var(--i) * 45ms), calc(var(--i) * 45ms + 350ms);
+}
+
+.stats__copy {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(20px, 4vw, 56px);
+  max-width: 900px;
+  margin-top: 28px;
+}
+
+.stats__copy p {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #6b6b73;
+}
+
+/* ---------- numbers ---------- */
+.stats__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: clamp(32px, 4vw, 52px);
+}
+
+.stat {
+  position: relative;
+  padding: 0 clamp(16px, 4vw, 64px);
+}
+
+.stat:first-child {
+  padding-left: 0;
+}
+
+/* divider line grows from the top */
+.stat::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #e6e6ea;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 1s var(--ease);
+  transition-delay: calc(var(--d, 0s) + 0.3s);
+}
+
+.stat:first-child::before {
+  display: none;
+}
+
+.stat.is-visible::before {
+  transform: scaleY(1);
+}
+
+.stat__num {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(40px, 4.4vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #ee1d63;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat p {
+  max-width: 300px;
+  margin-top: 18px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: #6b6b73;
+}
+
+@media (max-width: 800px) {
+  .stats__copy {
+    grid-template-columns: 1fr;
+  }
+  .stats__grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .stat,
+  .stat:first-child {
+    padding: 0 0 0 20px;
+  }
+  .stat::before,
+  .stat:first-child::before {
+    display: block;
+    width: 2px;
+    background: #fde4ec;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stats__title .word {
+    opacity: 1;
+    color: #111;
+    transform: none;
+    transition: none;
+  }
+  .stat::before {
+    transform: none;
+  }
+}
+
+/* ---------- centred, simple layout ---------- */
+.stats__inner {
+  text-align: center;
+}
+
+.stats__title {
+  max-width: 860px;
+  margin: 0 auto;
+  font-weight: 600;
+  font-size: clamp(28px, 3vw, 42px);
+  line-height: 1.35;
+}
+
+.stats__copy {
+  grid-template-columns: 1fr;
+  gap: 12px;
+  max-width: 780px;
+  margin: 22px auto 0;
+}
+
+.stats__copy p {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+.stats__grid {
+  max-width: 960px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.stat,
+.stat:first-child {
+  padding: 0 clamp(16px, 3vw, 40px);
+}
+
+.stat:first-child::before {
+  display: none;
+}

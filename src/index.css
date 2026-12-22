@@ -1,0 +1,169 @@
+:root {
+  --peach: #fce9df;
+  --peach-2: #f6d5c3;
+  --peach-3: #fdf1ea;
+  --chip: #f7d9c9;
+  --brown: #45140a;
+  --text: #3a2a26;
+  --muted: #a08880;
+  --font-display: 'Montserrat', sans-serif;
+  --font-body: 'Urbanist', sans-serif;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --nav-h: 72px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-padding-top: var(--nav-h);
+  scroll-behavior: smooth;
+}
+
+body {
+  padding-top: var(--nav-h);
+  font-family: var(--font-body);
+  color: var(--text);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ---------- shared ---------- */
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  font-size: clamp(54px, 7vw, 108px);
+  color: var(--brown);
+  line-height: 1.06;
+  text-transform: uppercase;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.chip {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--brown);
+  transition: background 0.3s, color 0.3s;
+}
+
+.chip:hover,
+.chip.is-active {
+  background: var(--brown);
+  color: #fff;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--brown);
+  color: #fff;
+  border-radius: 999px;
+  padding: 8px 8px 8px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: box-shadow 0.3s, translate 0.3s;
+}
+
+.btn:hover {
+  translate: 0 -2px;
+  box-shadow: 0 12px 26px rgba(59, 26, 18, 0.25);
+}
+
+.btn__icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--brown);
+  display: grid;
+  place-items: center;
+  transition: rotate 0.35s var(--ease);
+}
+
+.btn:hover .btn__icon {
+  rotate: -45deg;
+}
+
+/* ---------- scroll reveal ---------- */
+[data-reveal] {
+  opacity: 0;
+  transition:
+    opacity 0.9s ease,
+    transform 1s var(--ease),
+    filter 1.4s ease;
+  transition-delay: var(--d, 0s);
+}
+
+[data-reveal='up'] {
+  transform: translateY(40px);
+}
+[data-reveal='right'] {
+  transform: translateX(60px);
+}
+[data-reveal='zoom'] {
+  transform: scale(0.8);
+}
+[data-reveal='blur'] {
+  filter: blur(22px);
+  transform: scale(1.08);
+}
+[data-reveal='drop'] {
+  transform: translateY(-90px) rotate(-12deg);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+  /* the hero is the page's "video", so it always plays */
+  main *,
+  footer * {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,473 @@
+.hero {
+  padding: 16px;
+}
+
+/* one peach card; the lighter left panel is drawn over it later */
+.hero__card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - var(--nav-h) - 32px);
+  border-radius: 28px;
+  overflow: hidden;
+  background: #f7d3be;
+  animation: cardIn 0.45s 0.35s ease both;
+}
+
+/* recorded hero video sits on top of the card until it ends */
+.hero__video {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #fff;
+}
+
+/* player controls, like the reference: round pause button + pink line across the hero */
+.hero__player {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 22px;
+  z-index: 21;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.hero__play {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  box-shadow: 0 6px 20px rgba(59, 26, 18, 0.18);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.hero__play:hover {
+  transform: scale(1.07);
+}
+
+.hero__play svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+.hero__track {
+  position: relative;
+  flex: 1;
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.85);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.hero__fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #f0567a;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    background: #fdf3ef;
+  }
+}
+
+/* ======================= RIGHT: model ======================= */
+.hero__right {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  min-height: 520px;
+}
+
+.hero__stage {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  height: 100%;
+  aspect-ratio: 864 / 1080;
+}
+
+.hero__sil,
+.hero__model {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* white sticker: silhouette + thick white border, rises first then fades */
+.hero__sil {
+  filter: brightness(0) invert(1) drop-shadow(8px 0 0 #fff) drop-shadow(-8px 0 0 #fff) drop-shadow(0 8px 0 #fff)
+    drop-shadow(0 -8px 0 #fff);
+  animation:
+    silIn 0.5s 0.62s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+    silOut 0.3s 1.12s ease forwards;
+}
+
+@keyframes silIn {
+  from {
+    transform: translateY(45%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+}
+
+@keyframes silOut {
+  to {
+    opacity: 0;
+  }
+}
+
+.hero__model {
+  animation: modelIn 0.55s 0.72s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes modelIn {
+  from {
+    transform: translateY(60%);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+}
+
+/* small glint on the lip gloss cap */
+.hero__sparkle {
+  position: absolute;
+  left: 34%;
+  top: 55%;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  background: #fff;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  filter: drop-shadow(0 0 6px #fff);
+  animation: sparkle 2.4s 1.6s ease-in-out infinite both;
+}
+
+@keyframes sparkle {
+  0%,
+  100% {
+    transform: scale(0.2) rotate(0deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1) rotate(45deg);
+    opacity: 1;
+  }
+}
+
+.hero__logo {
+  position: absolute;
+  top: 26px;
+  left: 30px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.22em;
+  color: #fff;
+  animation: fadeIn 0.5s 1.15s ease both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+/* product labels with dashed connectors */
+.hero__minis {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 26px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.mini {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  animation: fadeIn 0.5s ease both;
+  animation-delay: calc(1.3s + var(--i) * 0.12s);
+}
+
+.mini small {
+  display: block;
+  margin: 0 0 8px 2px;
+  font-size: 12px;
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(90, 40, 25, 0.45);
+}
+
+.mini__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  color: #fff;
+}
+
+.mini__thumb {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 56px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 236, 226, 0.75);
+  box-shadow:
+    0 0 0 4px rgba(255, 255, 255, 0.25),
+    0 8px 20px rgba(120, 60, 40, 0.25);
+}
+
+.mini__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 999px;
+}
+
+.mini__label {
+  font-size: 15px;
+  font-weight: 500;
+  text-shadow: 0 1px 10px rgba(90, 40, 25, 0.5);
+}
+
+.mini__line {
+  position: absolute;
+  left: 44px;
+  top: 2px;
+  width: calc(100% - 44px);
+  height: 52px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.mini__line path {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.mini__line circle {
+  fill: #fff;
+}
+
+/* ======================= LEFT: content ======================= */
+.hero__left {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px clamp(20px, 5vw, 72px) 32px;
+  background: #fdeadf;
+  animation: panelUp 0.45s 1.25s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes panelUp {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+
+.hero__title {
+  margin-top: auto;
+  padding-top: 24px;
+  animation: ink 0.6s 1.6s ease both;
+}
+
+@keyframes ink {
+  from {
+    opacity: 0;
+    color: #e6d4cb;
+  }
+  40% {
+    opacity: 1;
+    color: #e6d4cb;
+  }
+}
+
+.hero__text {
+  max-width: 440px;
+  margin-top: 16px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--text);
+  animation: fadeIn 0.4s 2.1s ease both;
+}
+
+.hero__products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(14px, 2.4vw, 34px);
+  width: 100%;
+  max-width: 470px;
+  margin-top: clamp(28px, 5vh, 52px);
+  text-align: left;
+}
+
+/* each product: grey pill -> photo -> label */
+.lip-card {
+  --t: calc(2.3s + var(--i) * 0.22s);
+}
+
+.lip-card__pill {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border: 5px solid #fff;
+  border-radius: 999px;
+  background: #ededed;
+  box-shadow: 0 14px 30px rgba(180, 100, 70, 0.12);
+  animation: pillIn 0.3s var(--t) ease both;
+  transition: transform 0.45s var(--ease);
+}
+
+@keyframes pillIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+.lip-card__pill img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 999px;
+  animation: fadeIn 0.35s calc(var(--t) + 0.15s) ease both;
+  transition: transform 0.8s var(--ease);
+}
+
+.lip-card:hover .lip-card__pill {
+  transform: translateY(-6px);
+}
+
+.lip-card:hover .lip-card__pill img {
+  transform: scale(1.08);
+}
+
+.lip-card__info {
+  animation: ink 0.5s calc(var(--t) + 0.2s) ease both;
+  text-align: center;
+}
+
+.lip-card h3 {
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--brown);
+}
+
+.lip-card h3::first-letter {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 1.15em;
+}
+
+.lip-card p {
+  margin-top: 2px;
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.lip-card span {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--brown);
+}
+
+.hero__btn {
+  margin-top: 36px;
+  margin-bottom: auto;
+  animation: fadeIn 0.4s 3.1s ease both;
+}
+
+/* ======================= responsive ======================= */
+@media (max-width: 900px) {
+  .hero__card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .hero__right {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 75vh;
+  }
+  .hero__left {
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 10px;
+  }
+  .hero__card {
+    border-radius: 22px;
+  }
+  .lip-card p {
+    display: none;
+  }
+  .hero__minis {
+    left: 12px;
+    right: 12px;
+    bottom: 16px;
+    gap: 6px;
+  }
+  .mini small {
+    font-size: 10px;
+  }
+  .mini__thumb {
+    width: 32px;
+    height: 42px;
+  }
+  .mini__row {
+    height: 42px;
+    gap: 6px;
+  }
+  .mini__label {
+    font-size: 11px;
+  }
+  .mini__line {
+    display: none;
+  }
+}

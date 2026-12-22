@@ -1,0 +1,179 @@
+.blush {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(40px, 5vw, 64px) clamp(20px, 5vw, 64px) clamp(48px, 5vw, 72px);
+  text-align: center;
+}
+
+.blush__title {
+  margin-top: 0;
+}
+
+.blush__text {
+  max-width: 440px;
+  margin: 18px auto 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+/* "ink" reveal: text starts pale and darkens in place (no slide) */
+.blush [data-reveal='ink'] {
+  opacity: 0.6;
+  color: #eadcd5;
+  transform: none;
+  filter: none;
+  transition:
+    opacity 0.6s ease,
+    color 1.3s ease;
+  transition-delay: var(--d, 0s);
+}
+
+.blush .blush__title.is-visible {
+  opacity: 1;
+  color: var(--brown);
+}
+
+.blush .blush__text.is-visible {
+  opacity: 1;
+  color: var(--text);
+}
+
+/* ---------- 4-column staggered row ---------- */
+.blush__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(16px, 3vw, 44px);
+  margin-top: clamp(32px, 4vw, 48px);
+  text-align: left;
+}
+
+.blush__grid[data-reveal='seq'] {
+  opacity: 1;
+}
+
+.blush-item {
+  --step: 0.55s;
+  --start: calc(var(--i) * var(--step));
+  display: flex;
+  flex-direction: column;
+}
+
+/* columns 2 and 4 sit lower */
+.blush-item:nth-child(even) {
+  margin-top: clamp(60px, 9vw, 110px);
+}
+
+/* column 4: name above the circle */
+.blush-item:nth-child(4) {
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  margin-top: 0;
+}
+
+.blush-item:nth-child(4) .blush-item__info {
+  margin: 0 0 clamp(24px, 4vw, 48px);
+}
+
+.blush-item__img {
+  width: 84%;
+  margin: 0 auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #efedec;
+  clip-path: inset(50% 0 0 0);
+  opacity: 0;
+  transition:
+    clip-path 0.7s var(--ease),
+    opacity 0.3s ease;
+  transition-delay: var(--start);
+}
+
+.blush-item__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translateY(100%);
+  transition: transform 0.9s var(--ease);
+  transition-delay: calc(var(--start) + 0.35s);
+}
+
+.blush-item__info {
+  margin-top: 22px;
+  opacity: 0.12;
+  transition: opacity 0.8s ease;
+  transition-delay: calc(var(--start) + 0.6s);
+}
+
+/* play the sequence when the row scrolls into view */
+.blush__grid.is-visible .blush-item__img {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+}
+
+.blush__grid.is-visible .blush-item__img img {
+  transform: none;
+}
+
+.blush__grid.is-visible .blush-item__info {
+  opacity: 1;
+}
+
+.blush-item:hover .blush-item__img img {
+  transform: scale(1.08);
+  transition-delay: 0s;
+}
+
+.blush-item h3 {
+  font-size: clamp(16px, 1.7vw, 22px);
+  font-weight: 600;
+  color: var(--brown);
+}
+
+.blush-item h3::first-letter {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.15em;
+}
+
+.blush-item p {
+  margin-top: 2px;
+  font-size: 15px;
+  color: #7d6a64;
+}
+
+.blush-item span {
+  display: block;
+  margin-top: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--brown);
+}
+
+@media (max-width: 800px) {
+  .blush__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px 20px;
+  }
+  .blush-item:nth-child(4) {
+    flex-direction: column;
+    margin-top: clamp(60px, 9vw, 110px);
+  }
+  .blush-item:nth-child(4) .blush-item__info {
+    margin: 22px 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blush-item__img,
+  .blush-item__img img,
+  .blush-item__info {
+    clip-path: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
